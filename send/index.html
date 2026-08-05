@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decimen Optical Transfer — Send</title>
+    <script type="module" crossorigin src="../assets/send-CRfl6Nxj.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="../assets/fountain-CqoDyDGw.js">
+    <link rel="stylesheet" crossorigin href="../assets/style-8ZPKI8vs.css">
+  </head>
+  <body>
+    <h1>DECIMEN <small>— 通过光发送文件 / Send a file as light</small></h1>
+    <div class="file-picker" id="drop-zone">
+      <div>拖放一个文件到这里 / Drop one file here</div>
+      <div class="hint">或从电脑选择；文件不会上传 / Select locally — nothing is uploaded</div>
+      <button id="choose-file" type="button">选择文件 / Choose file</button>
+      <input id="file-input" type="file" hidden />
+      <div class="hint">最大文件大小 / Maximum file size: 25 MiB</div>
+    </div>
+    <div class="hint" id="specs">选择文件以开始 / Choose a file to begin.</div>
+    <details class="settings">
+      <summary>传输设置 / Transfer settings</summary>
+      <div class="row">
+        <label>
+          tx fps
+          <select id="cfg-fps">
+            <option>10</option>
+            <option>15</option>
+            <option>20</option>
+            <option selected>24</option>
+            <option>30</option>
+            <option>60</option>
+          </select>
+        </label>
+        <label>
+          bytes / frame
+          <select id="cfg-bytes">
+            <option>500</option>
+            <option>1000</option>
+            <option selected>1465</option>
+            <option>1850</option>
+            <option>2331</option>
+            <option>2953</option>
+          </select>
+        </label>
+        <label>
+          error correction
+          <select id="cfg-ecc">
+            <option selected>L</option>
+            <option>M</option>
+            <option>Q</option>
+            <option>H</option>
+          </select>
+        </label>
+        <label>
+          display size
+          <input id="cfg-size" type="range" min="300" max="1200" step="50" value="900" />
+        </label>
+      </div>
+      <div class="hint settings-note">
+        修改设置会创建一条新传输；手机端可在连续识别后选择切换。 / Changing a setting
+        creates a new transfer; the receiver can offer a controlled switch.
+      </div>
+    </details>
+    <div class="stage" id="stage" style="display: none">
+      <canvas id="qr" width="16" height="16"></canvas>
+    </div>
+    <div class="hint">最大化本页并保持二维码完整可见，直到手机确认完成。 / Maximize this page and keep the QR fully visible.</div>
+  </body>
+</html>

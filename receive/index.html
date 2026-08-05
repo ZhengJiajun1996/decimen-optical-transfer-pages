@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Decimen Optical Transfer — Receive</title>
+    <meta name="theme-color" content="#121009" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="../assets/receive-B4YdEIVk.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="../assets/style-8ZPKI8vs.css">
+  </head>
+  <body>
+    <section class="auth-card" id="login-view">
+      <h1>DECIMEN <small>— 接收端登录 / Receiver access</small></h1>
+      <div class="hint">请输入接收密码后继续 / Enter the receiver password to continue.</div>
+      <form id="login-form">
+        <label for="access-password">接收密码 / Access password</label>
+        <input
+          id="access-password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          maxlength="256"
+          required
+        />
+        <button id="login-button" type="submit">登录 / Unlock</button>
+      </form>
+      <div class="hint" id="login-status" role="alert" aria-live="polite"></div>
+      <div class="hint">密码只在本机校验，不会发送到 GitHub。</div>
+    </section>
+    <main class="app-shell" id="receiver-app" hidden>
+      <h1>DECIMEN <small>— 通过光接收文件 / Receive a file from light</small></h1>
+    <div class="hint" id="offline-status">正在准备离线接收 / Preparing offline receiver…</div>
+    <div class="hint" id="stats">点击开始扫描 / Tap Start scan，然后将后置摄像头对准发送端二维码。</div>
+    <details class="settings" id="settings">
+      <summary>摄像头设置 / Camera settings</summary>
+      <div class="row">
+        <label>
+          capture width
+          <select id="cfg-width">
+            <option>960</option>
+            <option selected>1280</option>
+            <option>1920</option>
+          </select>
+        </label>
+        <label>
+          capture fps
+          <select id="cfg-capfps">
+            <option>30</option>
+            <option selected>60</option>
+          </select>
+        </label>
+        <label>
+          decode workers
+          <select id="cfg-workers">
+            <option>1</option>
+            <option selected>2</option>
+            <option>3</option>
+          </select>
+        </label>
+      </div>
+      <div class="hint settings-note">1280 宽度通常兼顾识别细节与帧率 / 1280-wide usually balances detail and frame rate.</div>
+    </details>
+    <div class="actions">
+      <button id="start" type="button">开始扫描 / Start scan</button>
+      <button id="switch-stream" class="secondary" type="button" style="display: none">切换到新传输 / Switch stream</button>
+      <button id="cancel" class="secondary" type="button" style="display: none">取消 / Cancel</button>
+      <button id="logout" class="secondary compact" type="button">退出登录 / Log out</button>
+    </div>
+    <div class="metrics" id="metrics" style="display: none">
+      <div class="metric"><div class="k">capture fps</div><div class="v" id="m-cap">—</div></div>
+      <div class="metric"><div class="k">decode fps</div><div class="v amber" id="m-dec">—</div></div>
+      <div class="metric"><div class="k">goodput</div><div class="v amber" id="m-rate">—</div></div>
+      <div class="metric"><div class="k">elapsed</div><div class="v" id="m-time">—</div></div>
+      <div class="metric"><div class="k">frames new/dup</div><div class="v" id="m-frames">—</div></div>
+      <div class="metric"><div class="k">blocks K</div><div class="v" id="m-k">—</div></div>
+      <div class="metric"><div class="k">block len</div><div class="v" id="m-block">—</div></div>
+      <div class="metric"><div class="k">container</div><div class="v" id="m-payload">—</div></div>
+      <div class="metric"><div class="k">other streams</div><div class="v" id="m-other">0</div></div>
+    </div>
+    <div class="preview" id="preview" style="display: none">
+      <video id="video" muted playsinline></video>
+    </div>
+    <div class="progress" id="progress" style="display: none"><div id="bar"></div></div>
+    <div class="result" id="result"></div>
+    </main>
+  </body>
+</html>
